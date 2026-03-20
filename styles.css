@@ -1,0 +1,407 @@
+/* ============================================================
+   Activity 6: Interactive To-Do List (Enhanced) — styles.css
+   ============================================================ */
+
+/* ── Google Font ── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --bg:           #f0ede8;
+  --surface:      #ffffff;
+  --accent:       #667eea;
+  --accent-dark:  #764ba2;
+  --text:         #1a1714;
+  --muted:        #7a766f;
+  --border:       #d8d3cb;
+  --done-bg:      #e8f5e9;
+  --done-text:    #4caf50;
+  --radius:       15px;
+  --shadow:       0 10px 30px rgba(0, 0, 0, 0.2);
+  --transition:   0.2s ease;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 40px 20px 80px;
+}
+
+/* ── Heading ── */
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 32px;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+/* ── To-Do Container ── */
+.todo-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* ── Input Section ── */
+.input-section {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* ── Input Controls (flex row for input, select, button) ── */
+.input-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.input-controls input[type="text"] {
+  flex: 1;
+  padding: 12px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input-controls input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.input-controls input[type="text"]::placeholder { color: var(--muted); }
+
+/* ── Priority Select ── */
+#prioritySelect {
+  padding: 12px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+#prioritySelect:focus {
+  border-color: var(--accent);
+}
+
+/* ── Button ── */
+button {
+  padding: 12px 22px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+button:active { transform: translateY(0); }
+
+/* ── Filter Section ── */
+.filter-section {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-section h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── Filter Buttons ── */
+.filter-btn {
+  padding: 6px 16px;
+  font-size: 0.82rem;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--muted);
+  border: 2px solid var(--border);
+  transition: all var(--transition);
+  box-shadow: none;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.filter-btn.active {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* ── List Section ── */
+.list-section {
+  min-height: 80px;
+}
+
+/* ── To-Do List ── */
+#todo-list {
+  list-style: none;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── List Items ── */
+#todo-list li {
+  padding: 14px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background var(--transition), border-color var(--transition), opacity var(--transition);
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+#todo-list li:hover { border-color: var(--accent); background: #fff; }
+
+/* ── Priority Bar ── */
+.task-priority {
+  width: 8px;
+  height: 40px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.priority-high   { background: #f44336; }
+.priority-medium { background: #ffc107; }
+.priority-low    { background: #4caf50; }
+
+/* ── Done State ── */
+#todo-list li.done {
+  background: var(--done-bg);
+  border-color: var(--done-text);
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+#todo-list li.done .task-text {
+  text-decoration: line-through;
+}
+
+.task-text { flex: 1; }
+
+/* ── Task Actions ── */
+.task-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ── Task Buttons ── */
+.task-btn {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  border-radius: 6px;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: #fff;
+  box-shadow: none;
+}
+
+.toggle-btn {
+  background: linear-gradient(45deg, #4caf50, #388e3c);
+}
+
+.delete-btn {
+  background: linear-gradient(45deg, #f44336, #c62828);
+}
+
+.task-btn:hover {
+  opacity: 0.85;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── Stats Badge ── */
+.task-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+li.done .task-badge {
+  background: var(--done-text);
+}
+
+/* ── Empty State ── */
+.empty-state {
+  text-align: center;
+  padding: 24px;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.hidden { display: none !important; }
+
+/* ── Stats Bar ── */
+.stats-bar {
+  max-width: 600px;
+  margin: 12px auto 0;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.stats-bar span { font-weight: 700; color: #fff; }
+
+/* ── Controls / Bulk Actions ── */
+.controls-section {
+  max-width: 600px;
+  margin: 16px auto 0;
+}
+
+.bulk-actions {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bulk-actions h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 4px;
+}
+
+.bulk-btn {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+.bulk-btn.danger {
+  background: linear-gradient(45deg, #f44336, #c62828);
+}
+
+/* ── Output / Debug Panel ── */
+#output {
+  max-width: 600px;
+  margin: 28px auto 0;
+  background: #1a1714;
+  color: #d4cfca;
+  border-radius: var(--radius);
+  padding: 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  box-shadow: var(--shadow);
+  border: 1px solid #333;
+}
+
+#output h2 {
+  font-family: 'Syne', sans-serif;
+  color: var(--accent);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 8px;
+}
+
+#output p {
+  margin: 4px 0;
+  padding-left: 12px;
+  border-left: 2px solid #444;
+}
+
+#output p.info    { color: #8ab4f8; }
+#output p.success { color: #81c995; }
+#output p.warn    { color: #fdd663; }
+#output p.error   { color: #f28b82; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .input-controls {
+    flex-direction: column;
+  }
+
+  #prioritySelect,
+  .input-controls button {
+    width: 100%;
+  }
+
+  .bulk-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bulk-btn {
+    width: 100%;
+  }
+
+  #todo-list li {
+    flex-wrap: wrap;
+  }
+}
